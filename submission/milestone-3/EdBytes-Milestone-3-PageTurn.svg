@@ -1,0 +1,178 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="1120" viewBox="0 0 1500 1120" role="img" aria-labelledby="title description">
+  <title id="title">PageTurn - three-screen book exchange wireframe</title>
+  <desc id="description">An annotated grayscale browse, book details and request journey with forward and back navigation, ordinary and boundary cases, and design notes.</desc>
+  <defs>
+    <style>
+      text { font-family: Arial, sans-serif; fill: #20252A; }
+      .eyebrow { font-size: 13px; font-weight: 700; letter-spacing: 1.5px; }
+      .title { font-size: 30px; font-weight: 700; }
+      .heading { font-size: 21px; font-weight: 700; }
+      .subheading { font-size: 15px; font-weight: 700; }
+      .body { font-size: 13px; }
+      .small { font-size: 11px; }
+      .tiny { font-size: 10px; }
+      .muted { fill: #5B6269; }
+      .panel { fill: #FFFFFF; stroke: #C7CDD2; stroke-width: 1.5; }
+      .screen { fill: #FFFFFF; stroke: #8D969D; stroke-width: 2; }
+      .soft { fill: #F1F2F3; }
+      .mid { fill: #D9DDE0; }
+      .dark { fill: #252B30; }
+      .white { fill: #FFFFFF; }
+      .stroke { stroke: #A9B0B5; }
+    </style>
+  </defs>
+  <rect width="1500" height="1120" fill="#F4F5F5"/>
+
+  <text x="54" y="46" class="eyebrow muted">EDBYTES / UI-UX BEGINNER / MILESTONE 03</text>
+  <text x="54" y="91" class="title">PageTurn: browse to request</text>
+  <text x="54" y="119" class="body muted">Three annotated grayscale wireframes for the fictional campus book exchange.</text>
+  <rect x="1265" y="40" width="181" height="34" rx="17" fill="#E4E6E8"/>
+  <circle cx="1284" cy="57" r="5" fill="#5B6269"/>
+  <text x="1298" y="61" class="small" font-weight="700">FICTIONAL PRACTICE</text>
+  <text x="54" y="163" class="eyebrow muted">USER JOURNEY</text>
+  <text x="54" y="187" class="body">Browse a sample listing, review its details, then send the owner a request.</text>
+  <text x="980" y="163" class="small muted">Forward</text>
+  <text x="1083" y="163" class="small muted">Back</text>
+  <line x1="1030" y1="159" x2="1068" y2="159" stroke="#252B30" stroke-width="2"/>
+  <polygon points="1068,159 1060,154 1060,164" fill="#252B30"/>
+  <line x1="1112" y1="174" x2="1074" y2="174" stroke="#737B81" stroke-width="2"/>
+  <polygon points="1074,174 1082,169 1082,179" fill="#737B81"/>
+
+  <g transform="translate(48,218)">
+    <rect width="432" height="594" rx="18" class="screen"/>
+    <rect width="432" height="56" rx="17" fill="#252B30"/>
+    <rect y="38" width="432" height="18" fill="#252B30"/>
+    <text x="22" y="35" class="subheading white">PageTurn</text>
+    <text x="386" y="34" class="body white">MENU</text>
+    <text x="23" y="91" class="eyebrow muted">SCREEN 01</text>
+    <text x="23" y="124" class="heading">Browse books</text>
+    <text x="23" y="149" class="small muted">Find a second-hand book for your course.</text>
+    <rect x="23" y="167" width="386" height="42" rx="7" class="soft" stroke="#A9B0B5"/>
+    <circle cx="43" cy="186" r="7" fill="none" stroke="#5B6269" stroke-width="1.5"/>
+    <line x1="48" y1="191" x2="54" y2="197" stroke="#5B6269" stroke-width="1.5"/>
+    <text x="65" y="191" class="small muted">Search title or course</text>
+    <rect x="23" y="222" width="91" height="27" rx="13" fill="#D9DDE0"/>
+    <text x="43" y="240" class="tiny" font-weight="700">All books</text>
+    <rect x="122" y="222" width="96" height="27" rx="13" fill="#F1F2F3" stroke="#C7CDD2"/>
+    <text x="139" y="240" class="tiny muted">Under $20</text>
+    <text x="23" y="279" class="subheading">Recommended</text>
+    <rect x="23" y="292" width="386" height="174" rx="10" fill="#F1F2F3" stroke="#C7CDD2"/>
+    <rect x="39" y="308" width="93" height="136" rx="6" fill="#D9DDE0"/>
+    <rect x="48" y="319" width="75" height="114" rx="3" fill="#FFFFFF" stroke="#A9B0B5"/>
+    <text x="56" y="345" class="tiny" font-weight="700">DESIGN</text>
+    <text x="56" y="362" class="tiny" font-weight="700">SMALL</text>
+    <text x="56" y="379" class="tiny" font-weight="700">WORLDS</text>
+    <line x1="56" y1="390" x2="115" y2="390" stroke="#A9B0B5"/>
+    <text x="56" y="414" class="tiny muted">M. PATEL</text>
+    <text x="149" y="324" class="subheading">Designing Small Worlds</text>
+    <text x="149" y="348" class="small muted">Mina Patel - Like new</text>
+    <text x="149" y="376" class="body" font-weight="700">$14</text>
+    <text x="149" y="398" class="small muted">North campus pickup</text>
+    <rect x="149" y="414" width="99" height="26" rx="6" fill="#252B30"/>
+    <text x="164" y="432" class="tiny white" font-weight="700">View details</text>
+    <text x="23" y="499" class="subheading">Recently listed</text>
+    <text x="23" y="523" class="body">Intro to Field Notes</text>
+    <text x="23" y="543" class="small muted">S. Kim - Good condition - $9</text>
+    <line x1="23" y1="558" x2="409" y2="558" stroke="#D9DDE0"/>
+    <text x="23" y="580" class="tiny muted">Fictional sample listings</text>
+  </g>
+
+  <g transform="translate(534,218)">
+    <rect width="432" height="594" rx="18" class="screen"/>
+    <rect width="432" height="56" rx="17" fill="#252B30"/>
+    <rect y="38" width="432" height="18" fill="#252B30"/>
+    <text x="22" y="35" class="subheading white">PageTurn</text>
+    <text x="353" y="35" class="small white">Back to browse</text>
+    <text x="23" y="91" class="eyebrow muted">SCREEN 02</text>
+    <text x="23" y="124" class="heading">Book details</text>
+    <rect x="23" y="145" width="386" height="159" rx="10" fill="#E5E7E9"/>
+    <rect x="153" y="159" width="126" height="130" rx="8" fill="#BFC5C9"/>
+    <rect x="164" y="169" width="104" height="110" rx="4" fill="#FFFFFF" stroke="#A9B0B5"/>
+    <text x="176" y="198" class="small" font-weight="700">DESIGNING</text>
+    <text x="176" y="217" class="small" font-weight="700">SMALL</text>
+    <text x="176" y="236" class="small" font-weight="700">WORLDS</text>
+    <line x1="176" y1="247" x2="254" y2="247" stroke="#A9B0B5"/>
+    <text x="176" y="267" class="tiny muted">M. PATEL</text>
+    <text x="23" y="337" class="heading" font-size="18">Designing Small Worlds</text>
+    <text x="23" y="360" class="small muted">Mina Patel - 2024 edition</text>
+    <text x="23" y="391" class="body" font-weight="700">$14</text>
+    <rect x="307" y="373" width="102" height="25" rx="12" fill="#E5E7E9"/>
+    <text x="325" y="390" class="tiny" font-weight="700">LIKE NEW</text>
+    <line x1="23" y1="411" x2="409" y2="411" stroke="#C7CDD2"/>
+    <text x="23" y="439" class="tiny muted">PICKUP</text>
+    <text x="113" y="439" class="small">North campus library</text>
+    <text x="23" y="469" class="tiny muted">CONDITION</text>
+    <text x="113" y="469" class="small">Clean pages, no notes</text>
+    <text x="23" y="499" class="tiny muted">OWNER</text>
+    <text x="113" y="499" class="small">Mina - usually replies in a day</text>
+    <rect x="23" y="524" width="386" height="43" rx="7" fill="#252B30"/>
+    <text x="216" y="551" text-anchor="middle" class="body white" font-weight="700">Request this book</text>
+    <text x="23" y="583" class="tiny muted">Review price, condition and pickup before requesting.</text>
+  </g>
+
+  <g transform="translate(1020,218)">
+    <rect width="432" height="594" rx="18" class="screen"/>
+    <rect width="432" height="56" rx="17" fill="#252B30"/>
+    <rect y="38" width="432" height="18" fill="#252B30"/>
+    <text x="22" y="35" class="subheading white">PageTurn</text>
+    <text x="349" y="35" class="small white">Back to details</text>
+    <text x="23" y="91" class="eyebrow muted">SCREEN 03</text>
+    <text x="23" y="124" class="heading">Request this book</text>
+    <text x="23" y="150" class="small muted">Message Mina about the sample listing.</text>
+    <rect x="23" y="171" width="386" height="71" rx="9" fill="#F1F2F3"/>
+    <circle cx="58" cy="206" r="20" fill="#D9DDE0"/>
+    <text x="46" y="210" class="tiny" font-weight="700">MP</text>
+    <text x="91" y="199" class="subheading">Mina Patel</text>
+    <text x="91" y="220" class="small muted">Designing Small Worlds - $14</text>
+    <text x="23" y="276" class="small" font-weight="700">YOUR MESSAGE</text>
+    <rect x="23" y="290" width="386" height="133" rx="7" fill="#FFFFFF" stroke="#8D969D" stroke-width="1.5"/>
+    <text x="39" y="318" class="small">Hi Mina, is this still available?</text>
+    <text x="39" y="340" class="small">I can meet at the library this week.</text>
+    <text x="23" y="449" class="tiny muted">A short message helps plan a handoff.</text>
+    <rect x="23" y="473" width="386" height="45" rx="7" fill="#252B30"/>
+    <text x="216" y="501" text-anchor="middle" class="body white" font-weight="700">Send request</text>
+    <rect x="23" y="532" width="386" height="41" rx="7" fill="#E5E7E9"/>
+    <circle cx="42" cy="552" r="5" fill="#5B6269"/>
+    <text x="56" y="556" class="small" font-weight="700">Request sent - waiting for a reply</text>
+    <text x="23" y="586" class="tiny muted">Empty message: action disabled; add a message first.</text>
+  </g>
+
+  <line x1="482" y1="500" x2="526" y2="500" stroke="#252B30" stroke-width="3"/>
+  <polygon points="526,500 516,494 516,506" fill="#252B30"/>
+  <text x="485" y="486" class="tiny muted">VIEW DETAILS</text>
+  <line x1="968" y1="500" x2="1012" y2="500" stroke="#252B30" stroke-width="3"/>
+  <polygon points="1012,500 1002,494 1002,506" fill="#252B30"/>
+  <text x="973" y="486" class="tiny muted">REQUEST BOOK</text>
+  <path d="M 551 821 C 531 842, 502 842, 486 821" fill="none" stroke="#737B81" stroke-width="2"/>
+  <polygon points="486,821 497,820 492,830" fill="#737B81"/>
+  <text x="489" y="851" class="tiny muted">BACK TO BROWSE</text>
+  <path d="M 1038 821 C 1019 842, 990 842, 974 821" fill="none" stroke="#737B81" stroke-width="2"/>
+  <polygon points="974,821 985,820 980,830" fill="#737B81"/>
+  <text x="976" y="851" class="tiny muted">BACK TO DETAILS</text>
+
+  <g transform="translate(48,880)">
+    <rect width="432" height="113" rx="12" class="panel"/>
+    <text x="20" y="28" class="eyebrow muted">SCREEN 01 NOTE</text>
+    <text x="20" y="53" class="body" font-weight="700">Help learners find a relevant listing quickly.</text>
+    <text x="20" y="77" class="small muted">Search, price and condition are visible together.</text>
+    <text x="20" y="97" class="small muted">Next: select "View details".</text>
+  </g>
+  <g transform="translate(534,880)">
+    <rect width="432" height="113" rx="12" class="panel"/>
+    <text x="20" y="28" class="eyebrow muted">SCREEN 02 NOTE</text>
+    <text x="20" y="53" class="body" font-weight="700">Support an informed request decision.</text>
+    <text x="20" y="77" class="small muted">Price, condition, pickup and owner details are grouped.</text>
+    <text x="20" y="97" class="small muted">Back returns to Browse; main action opens Request.</text>
+  </g>
+  <g transform="translate(1020,880)">
+    <rect width="432" height="113" rx="12" class="panel"/>
+    <text x="20" y="28" class="eyebrow muted">SCREEN 03 NOTE</text>
+    <text x="20" y="53" class="body" font-weight="700">Make the request step clear and reassuring.</text>
+    <text x="20" y="77" class="small muted">A message is required; confirmation shows the next state.</text>
+    <text x="20" y="97" class="small muted">Back returns to the book details.</text>
+  </g>
+
+  <text x="48" y="1040" class="small muted">ORDINARY CHECK: send a short message about the $14 sample book; expect "waiting for a reply."</text>
+  <text x="48" y="1062" class="small muted">BOUNDARY CHECK: leave the message empty; Send stays disabled and explains what is missing.</text>
+  <text x="48" y="1091" class="tiny muted">All people and listings are fictional. Wireframe only - no live messaging or user research is claimed.</text>
+</svg>

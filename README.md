@@ -1,11 +1,15 @@
-# EdBytes Milestone 2 - PageTurn
+# EdBytes UI/UX Internship Deliverables
 
-Completed fictional user assumptions, style tile, button states, accessibility contrast checks, and dummy-data test cases for the supplied campus book-exchange brief.
+Completed work for the fictional campus book-exchange practice brief. All people, listings and actions in these exercises are fictional; no user research is claimed.
 
-## Submission
+## Milestone 2 - A user and a simple style tile
 
-- [Completed PDF](submission/EdBytes-Milestone-2-PageTurn.pdf) - mentor-ready evidence.
-- [Editable completed worksheet](submission/EdBytes-Milestone-2-PageTurn.svg) - import into Figma or edit in any SVG-capable editor.
-- [Submission notes](submission/README.md) - summary, checklist, and sharing instructions.
+- [Mentor-ready PDF](submission/EdBytes-Milestone-2-PageTurn.pdf)
+- [Editable style tile](submission/EdBytes-Milestone-2-PageTurn.svg)
+- [Milestone notes](submission/README.md)
 
-All user statements and book listings are fictional assumptions. No user research was conducted.
+## Milestone 3 - A three-screen wireframe
+
+- [Mentor-ready PDF](submission/milestone-3/EdBytes-Milestone-3-PageTurn.pdf)
+- [Editable three-screen worksheet](submission/milestone-3/EdBytes-Milestone-3-PageTurn.svg)
+- [Milestone notes and checklist](submission/milestone-3/README.md)
