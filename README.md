@@ -13,3 +13,9 @@ Completed work for the fictional campus book-exchange practice brief. All people
 - [Mentor-ready PDF](submission/milestone-3/EdBytes-Milestone-3-PageTurn.pdf)
 - [Editable three-screen worksheet](submission/milestone-3/EdBytes-Milestone-3-PageTurn.svg)
 - [Milestone notes and checklist](submission/milestone-3/README.md)
+
+## Milestone 4 - Style two app screens
+
+- [Mentor-ready PDF](submission/milestone-4/EdBytes-Milestone-4-PageTurn.pdf)
+- [Editable two-screen design](submission/milestone-4/EdBytes-Milestone-4-PageTurn.svg)
+- [Milestone notes and checklist](submission/milestone-4/README.md)
