@@ -29,9 +29,9 @@
   <rect x="54" y="151" width="610" height="139" rx="14" class="panel"/>
   <text x="78" y="181" class="eyebrow teal">USER ASSUMPTION</text>
   <text x="78" y="211" class="subheading">The busy course-book hunter</text>
-  <text x="78" y="238" class="body">Goal: find a useful second-hand course book and request it.</text>
-  <text x="78" y="262" class="body muted">Needs: condition, price and pickup details; a clear request confirmation.</text>
-  <text x="78" y="281" class="small muted">Fictional assumption only - no user research conducted.</text>
+  <text x="78" y="238" class="body">Goal (fictional assumption): find and request a useful second-hand course book.</text>
+  <text x="78" y="259" class="body muted">Need 1 (fictional): Check condition, price and pickup before deciding.</text>
+  <text x="78" y="280" class="body muted">Need 2 (fictional): See a clear status after sending a request.</text>
 
   <rect x="684" y="151" width="762" height="139" rx="14" class="panel"/>
   <text x="708" y="181" class="eyebrow teal">STYLE TILE</text>
