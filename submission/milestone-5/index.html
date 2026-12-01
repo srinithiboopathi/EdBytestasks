@@ -1,0 +1,498 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#17324d">
+  <meta name="description" content="A two-screen, clickable PageTurn prototype for a fictional campus book exchange.">
+  <title>PageTurn | Clickable prototype</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: Arial, sans-serif;
+      color: #17324d;
+      background: #f4f6f5;
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+      --ink: #17324d;
+      --teal: #176b60;
+      --gold: #f4c95d;
+      --muted: #59636e;
+      --line: #d7e0e4;
+      --mist: #e4f1ee;
+      --cream: #faf8f1;
+    }
+
+    * { box-sizing: border-box; }
+
+    body { margin: 0; min-width: 320px; }
+
+    a { color: inherit; }
+
+    .page { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
+
+    .masthead { padding: 28px 0 18px; }
+
+    .eyebrow {
+      margin: 0 0 8px;
+      color: var(--teal);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1.3px;
+      text-transform: uppercase;
+    }
+
+    h1 { margin: 0; font-size: clamp(26px, 4vw, 36px); letter-spacing: -0.7px; }
+
+    .intro { margin: 9px 0 0; color: var(--muted); line-height: 1.55; }
+
+    .practice-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 15px;
+      border-radius: 999px;
+      background: var(--mist);
+      padding: 8px 12px;
+      color: var(--teal);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .practice-tag::before {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--teal);
+      content: "";
+    }
+
+    .prototype {
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: #fff;
+      box-shadow: 0 12px 32px rgb(23 50 77 / 7%);
+    }
+
+    .appbar {
+      display: flex;
+      min-height: 58px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      background: var(--ink);
+      padding: 0 24px;
+      color: #fff;
+    }
+
+    .brand { font-size: 17px; font-weight: 700; letter-spacing: 0.1px; }
+
+    .route-label { color: #e4f1ee; font-size: 12px; }
+
+    .screen { padding: clamp(20px, 5vw, 42px); }
+
+    .screen[hidden] { display: none; }
+
+    .screen-head { margin-bottom: 24px; }
+
+    .screen-kicker {
+      margin: 0 0 7px;
+      color: var(--teal);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    h2 { margin: 0; font-size: clamp(25px, 4vw, 32px); line-height: 1.16; }
+
+    .screen-subtitle { margin: 7px 0 0; color: var(--muted); line-height: 1.5; }
+
+    .search {
+      display: flex;
+      min-height: 48px;
+      align-items: center;
+      gap: 10px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: #f7f9f8;
+      padding: 0 14px;
+    }
+
+    .search svg { flex: 0 0 auto; color: var(--muted); }
+
+    .search input {
+      width: 100%;
+      border: 0;
+      outline: 0;
+      background: transparent;
+      color: var(--ink);
+      font: inherit;
+      font-size: 14px;
+    }
+
+    .search:focus-within { outline: 3px solid rgb(23 107 96 / 22%); }
+
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 13px 0 26px; }
+
+    .filter {
+      border-radius: 999px;
+      background: var(--mist);
+      padding: 7px 13px;
+      color: var(--teal);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .filter.secondary { background: #f1f3f4; color: var(--muted); }
+
+    .section-title { margin: 0 0 12px; font-size: 15px; }
+
+    .book-card {
+      display: grid;
+      grid-template-columns: 90px minmax(0, 1fr);
+      align-items: center;
+      gap: 18px;
+      border: 1px solid #ede9dd;
+      border-radius: 13px;
+      background: var(--cream);
+      padding: 14px;
+    }
+
+    .cover {
+      display: grid;
+      min-height: 122px;
+      place-items: center;
+      border: 7px solid var(--ink);
+      border-radius: 10px;
+      background: var(--gold);
+      padding: 9px;
+      text-align: left;
+    }
+
+    .cover span {
+      display: block;
+      width: 100%;
+      border-bottom: 1px solid rgb(23 50 77 / 42%);
+      padding-bottom: 9px;
+      font-size: 10px;
+      font-weight: 700;
+      line-height: 1.4;
+    }
+
+    .cover small { display: block; width: 100%; padding-top: 7px; font-size: 8px; }
+
+    .book-info { min-width: 0; }
+
+    .book-title { margin: 0; font-size: 17px; line-height: 1.35; }
+
+    .book-meta { margin: 5px 0 0; color: var(--muted); font-size: 13px; }
+
+    .book-price { margin: 12px 0 0; color: var(--teal); font-weight: 700; }
+
+    .pickup { margin: 5px 0 12px; color: var(--muted); font-size: 12px; }
+
+    .button {
+      display: inline-flex;
+      min-height: 42px;
+      align-items: center;
+      justify-content: center;
+      border: 0;
+      border-radius: 8px;
+      background: var(--ink);
+      padding: 0 17px;
+      color: #fff;
+      font: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .button:hover { background: var(--teal); }
+
+    .button:focus-visible, a:focus-visible {
+      outline: 3px solid var(--gold);
+      outline-offset: 3px;
+    }
+
+    .recent {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 18px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 13px 15px;
+    }
+
+    .recent-title { margin: 0; font-size: 13px; font-weight: 700; }
+
+    .recent-meta { margin: 4px 0 0; color: var(--muted); font-size: 11px; }
+
+    .recent-price { color: var(--teal); font-size: 13px; font-weight: 700; }
+
+    .empty-state {
+      border: 1px dashed #aebdc3;
+      border-radius: 12px;
+      background: #f7f9f8;
+      padding: 24px;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .empty-state strong { display: block; margin-bottom: 5px; color: var(--ink); }
+
+    .details-grid {
+      display: grid;
+      grid-template-columns: minmax(145px, 0.7fr) minmax(0, 1.3fr);
+      align-items: center;
+      gap: clamp(20px, 5vw, 52px);
+      border-radius: 14px;
+      background: var(--mist);
+      padding: clamp(18px, 4vw, 32px);
+    }
+
+    .cover.large { width: min(100%, 190px); min-height: 230px; justify-self: center; border-width: 10px; padding: 18px; }
+
+    .cover.large span { font-size: 17px; }
+
+    .cover.large small { font-size: 11px; }
+
+    .detail-info h3 { margin: 0; font-size: 23px; line-height: 1.3; }
+
+    .detail-author { margin: 6px 0 16px; color: var(--muted); font-size: 13px; }
+
+    .price-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+
+    .price-large { color: var(--teal); font-size: 20px; font-weight: 700; }
+
+    .condition {
+      border-radius: 999px;
+      background: #fff;
+      padding: 7px 11px;
+      color: var(--teal);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+
+    .facts { margin: 19px 0 0; border-top: 1px solid var(--line); }
+
+    .fact {
+      display: grid;
+      grid-template-columns: 90px 1fr;
+      gap: 10px;
+      border-bottom: 1px solid var(--line);
+      padding: 12px 0;
+      font-size: 12px;
+      line-height: 1.45;
+    }
+
+    .fact dt { color: var(--muted); font-size: 10px; font-weight: 700; text-transform: uppercase; }
+    .fact dd { margin: 0; }
+
+    .detail-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 20px; }
+
+    .back-link { color: var(--teal); font-size: 13px; font-weight: 700; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+
+    .notice { min-height: 18px; margin: 10px 0 0; color: var(--teal); font-size: 12px; }
+
+    .guide {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin: 16px 0 32px;
+    }
+
+    .guide-card {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: #fff;
+      padding: 16px 18px;
+    }
+
+    .guide-card h3 { margin: 0 0 7px; font-size: 13px; }
+
+    .guide-card p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.5; }
+
+    .footer { padding: 0 0 28px; color: var(--muted); font-size: 11px; line-height: 1.5; }
+
+    @media (max-width: 620px) {
+      .page { width: min(100% - 24px, 1120px); }
+      .masthead { padding-top: 20px; }
+      .appbar { padding: 0 17px; }
+      .screen { padding: 20px 16px; }
+      .book-card { grid-template-columns: 75px minmax(0, 1fr); gap: 12px; padding: 10px; }
+      .cover { min-height: 106px; border-width: 6px; padding: 7px; }
+      .cover span { font-size: 8px; }
+      .cover small { font-size: 7px; }
+      .book-title { font-size: 15px; }
+      .button { min-height: 40px; padding: 0 12px; font-size: 12px; }
+      .details-grid { grid-template-columns: 1fr; }
+      .cover.large { width: 150px; min-height: 190px; }
+      .guide { grid-template-columns: 1fr; }
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .screen { animation: arrive 180ms ease-out; }
+      @keyframes arrive { from { opacity: 0.65; transform: translateY(3px); } to { opacity: 1; transform: translateY(0); } }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="masthead">
+      <p class="eyebrow">EdBytes / UI-UX Beginner / Milestone 5</p>
+      <h1>PageTurn: a short clickable prototype</h1>
+      <p class="intro">Follow a fictional campus book listing from Browse to Book details, then return to the start.</p>
+      <span class="practice-tag">Fictional practice content</span>
+    </header>
+
+    <section class="prototype" aria-label="PageTurn interactive prototype">
+      <div class="appbar">
+        <span class="brand">PageTurn</span>
+        <span class="route-label" id="route-label">Screen 1 of 2 · Browse</span>
+      </div>
+
+      <section class="screen" id="browse" aria-labelledby="browse-title">
+        <header class="screen-head">
+          <p class="screen-kicker">Screen 01 / Browse</p>
+          <h2 id="browse-title">Find a book</h2>
+          <p class="screen-subtitle">Good reads, ready for another student.</p>
+        </header>
+
+        <label class="search">
+          <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none">
+            <circle cx="10.8" cy="10.8" r="6.8" stroke="currentColor" stroke-width="1.7"></circle>
+            <path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"></path>
+          </svg>
+          <input id="book-search" type="search" autocomplete="off" placeholder="Search title or course" aria-label="Search book listings">
+        </label>
+
+        <div class="filters" aria-label="Sample filters">
+          <span class="filter">All books</span>
+          <span class="filter secondary">Under $20</span>
+        </div>
+
+        <div id="results" aria-live="polite">
+          <h3 class="section-title">Recommended</h3>
+          <article class="book-card" id="main-listing" data-search="designing small worlds mina patel design">
+            <div class="cover" aria-label="Illustrated cover for Designing Small Worlds">
+              <div><span>DESIGNING<br>SMALL<br>WORLDS</span><small>M. PATEL</small></div>
+            </div>
+            <div class="book-info">
+              <h3 class="book-title">Designing Small Worlds</h3>
+              <p class="book-meta">Mina Patel · Like new</p>
+              <p class="book-price">$14</p>
+              <p class="pickup">North campus pickup</p>
+              <a class="button" href="#details" id="view-details">View details</a>
+            </div>
+          </article>
+          <article class="recent" id="recent-listing" data-search="intro field notes s kim">
+            <div>
+              <p class="recent-title">Intro to Field Notes</p>
+              <p class="recent-meta">S. Kim · Good condition</p>
+            </div>
+            <span class="recent-price">$9</span>
+          </article>
+        </div>
+        <div class="empty-state" id="empty-state" hidden>
+          <strong>No matching books found</strong>
+          Try another title or clear the search to see the sample listings again.
+        </div>
+      </section>
+
+      <section class="screen" id="details" aria-labelledby="details-title" hidden>
+        <header class="screen-head">
+          <p class="screen-kicker">Screen 02 / Book details</p>
+          <h2 id="details-title">A closer look</h2>
+          <p class="screen-subtitle">Review the details before you decide.</p>
+        </header>
+
+        <div class="details-grid">
+          <div class="cover large" aria-label="Illustrated cover for Designing Small Worlds">
+            <div><span>DESIGNING<br>SMALL<br>WORLDS</span><small>M. PATEL</small></div>
+          </div>
+          <div class="detail-info">
+            <h3>Designing Small Worlds</h3>
+            <p class="detail-author">Mina Patel · 2024 edition</p>
+            <div class="price-row">
+              <span class="price-large">$14</span>
+              <span class="condition">LIKE NEW</span>
+            </div>
+            <dl class="facts">
+              <div class="fact"><dt>Pickup</dt><dd>North campus library</dd></div>
+              <div class="fact"><dt>Condition</dt><dd>Clean pages, no notes</dd></div>
+              <div class="fact"><dt>Owner</dt><dd>Mina · usually replies in a day</dd></div>
+            </dl>
+            <div class="detail-actions">
+              <button class="button" type="button" id="request-book">Request this book</button>
+              <a class="back-link" href="#browse" id="back-to-browse">← Back to browse</a>
+            </div>
+            <p class="notice" id="request-notice" aria-live="polite"></p>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <section class="guide" aria-label="Prototype checks">
+      <article class="guide-card">
+        <h3>Try the ordinary path</h3>
+        <p>Start on Browse, select <strong>View details</strong>, review the fictional listing, then choose <strong>Back to browse</strong>.</p>
+      </article>
+      <article class="guide-card">
+        <h3>Try the boundary case</h3>
+        <p>On Browse, search for <strong>“No such title”</strong>. The empty message appears; clear the search to restore both sample listings.</p>
+      </article>
+    </section>
+
+    <footer class="footer">All names and listings are fictional. This prototype does not send or store requests or search terms. The Request button only shows a local demo notice.</footer>
+  </main>
+
+  <script>
+    (() => {
+      const browse = document.getElementById("browse");
+      const details = document.getElementById("details");
+      const routeLabel = document.getElementById("route-label");
+      const search = document.getElementById("book-search");
+      const results = document.getElementById("results");
+      const emptyState = document.getElementById("empty-state");
+      const listingCards = [...document.querySelectorAll("[data-search]")];
+
+      function showRoute() {
+        const isDetails = window.location.hash === "#details";
+        browse.hidden = isDetails;
+        details.hidden = !isDetails;
+        routeLabel.textContent = isDetails ? "Screen 2 of 2 · Book details" : "Screen 1 of 2 · Browse";
+        document.title = isDetails ? "Book details | PageTurn" : "Browse | PageTurn";
+      }
+
+      if (window.location.hash !== "#details" && window.location.hash !== "#browse") {
+        history.replaceState(null, "", `${window.location.pathname}${window.location.search}#browse`);
+      }
+      window.addEventListener("hashchange", showRoute);
+      showRoute();
+
+      search.addEventListener("input", () => {
+        const query = search.value.trim().toLocaleLowerCase();
+        let visibleCount = 0;
+        for (const card of listingCards) {
+          const matches = card.dataset.search.includes(query);
+          card.hidden = !matches;
+          if (matches) visibleCount += 1;
+        }
+        results.hidden = visibleCount === 0;
+        emptyState.hidden = visibleCount !== 0;
+      });
+
+      document.getElementById("request-book").addEventListener("click", () => {
+        document.getElementById("request-notice").textContent =
+          "Demo only — no request was sent or saved.";
+      });
+    })();
+  </script>
+</body>
+</html>

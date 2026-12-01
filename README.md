@@ -19,3 +19,8 @@ Completed work for the fictional campus book-exchange practice brief. All people
 - [Mentor-ready PDF](submission/milestone-4/EdBytes-Milestone-4-PageTurn.pdf)
 - [Editable two-screen design](submission/milestone-4/EdBytes-Milestone-4-PageTurn.svg)
 - [Milestone notes and checklist](submission/milestone-4/README.md)
+
+## Milestone 5 - A short clickable prototype
+
+- [Open the clickable PageTurn prototype](submission/milestone-5/index.html)
+- [Milestone notes and test cases](submission/milestone-5/README.md)
