@@ -4,7 +4,7 @@ An editable style tile and three-screen prototype made from the supplied beginne
 
 ## Deliverable
 
-Open [`design/style-tile.svg`](design/style-tile.svg) in a browser or import it into Figma or another SVG editor. The original worksheet and task notes are preserved in [`source/`](source/).
+Open [style-tile.svg](style-tile.svg) in a browser or import it into Figma or another SVG editor. [starter-source-pack.zip](starter-source-pack.zip) contains the original worksheet, fictional brief, and task notes.
 
 ## Fictional user assumptions
 
@@ -21,21 +21,21 @@ These are assumptions from the supplied fictional brief, not findings from user 
 - **Highlight:** Warm gold `#F4C95D`
 - **Typeface:** Arial, a readable system sans-serif
 
-The SVG shows normal and disabled button states. Contrast ratios below use the WCAG relative-luminance formula; normal text aims for at least 4.5:1.
+The SVG shows normal and disabled button states. Contrast ratios use the WCAG relative-luminance formula; normal text aims for at least 4.5:1.
 
 | Pairing | Contrast | Result |
 | --- | ---: | --- |
 | White on ink navy (`#17324D`) | 13.1:1 | Pass |
 | White on teal (`#176B60`) | 6.4:1 | Pass |
 | Ink navy on warm gold (`#F4C95D`) | 8.4:1 | Pass |
-| Muted text (`#59636E`) on disabled surface (`#E9EDF0`) | 5.2:1 | Pass |
+| Muted text (`#59636E`) on disabled surface (`#E9EDF0`) | 5.19:1 | Pass |
 
 ## Prototype walkthrough and self-check
 
-1. **Ordinary case:** Browse the sample listings, open *Designing Small Worlds*, then send a request. The final screen confirms that the request is pending.
-2. **Boundary case:** With the request message empty, the send action is disabled. The screen shows that a message is needed before sending.
+1. **Ordinary case:** Browse sample listings, open *Designing Small Worlds*, then send a request. The final screen confirms that the request is pending.
+2. **Boundary case:** With the request message empty, the send action is disabled. The screen explains that a message is needed before sending.
 
-This is a visual, local self-check with dummy content, not a usability study or a live implementation. The design decision was to keep the request status prominent so the next step is clear. One lesson from this pass: disabled controls need both a distinct appearance and nearby text explaining what is missing.
+This is a visual, local self-check with dummy content, not a usability study or live implementation. The design decision was to keep request status prominent so the next step is clear. One lesson from this pass: disabled controls need both a distinct appearance and nearby text explaining what is missing.
 
 ## Checklist
 
